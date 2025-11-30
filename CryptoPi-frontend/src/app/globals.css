@@ -1,0 +1,466 @@
+/* Custom fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  /* Core palette - Deep green crypto theme */
+  --bg-primary: #03210D;
+  --bg-secondary: #0C1B12;
+  --bg-card: #106539;
+  --bg-card-hover: #166C3F;
+  
+  /* Accent colors - Vibrant greens */
+  --accent-primary: #3EF995;
+  --accent-secondary: #47FF9D;
+  --accent-tertiary: #2BD27B;
+  --accent-success: #5DF9A7;
+  --accent-warning: #FFD93D;
+  --accent-glow: #388158;
+  
+  /* Text colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #FAFAFA;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(180deg, #166C3F 0%, #5DF9A7 17.09%, #0F6437 32.28%, #166C3F 55.71%, #5DF9A7 81.57%, #2BD27B 99.65%);
+  --gradient-card: radial-gradient(123.01% 123.01% at 50.12% -42.82%, #1B804B 0%, #1B1C1B 100%);
+  --gradient-glow: radial-gradient(67.09% 63.95% at 49.25% 76.47%, #0C1B12 0%, #388158 100%);
+  --gradient-hero: linear-gradient(180deg, #1E1E1E 18.25%, rgba(30, 30, 30, 0) 68.69%);
+  
+  /* Shadows */
+  --shadow-glow: 0 0 60px rgba(62, 249, 149, 0.3);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Borders */
+  --border-subtle: rgba(62, 249, 149, 0.15);
+  --border-accent: rgba(62, 249, 149, 0.4);
+  
+  /* Sizing */
+  --header-height: 64px;
+  --max-mobile-width: 428px;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Mobile container */
+.mobile-container {
+  max-width: var(--max-mobile-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(123.01% 123.01% at 50.12% -42.82%, #1B804B 0%, #1B1C1B 100%);
+}
+
+/* Ambient background effect - Green glow */
+.ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-mobile-width);
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+  background: 
+    radial-gradient(ellipse 300px 300px at 100% 0%, rgba(62, 249, 149, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 200px 200px at 90% 10%, rgba(71, 255, 157, 0.1) 0%, transparent 50%);
+}
+
+.ambient-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: radial-gradient(67.09% 63.95% at 49.25% 100%, rgba(56, 129, 88, 0.3) 0%, transparent 70%);
+}
+
+/* Dot pattern overlay */
+.dot-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 30%;
+  background-image: radial-gradient(rgba(62, 249, 149, 0.3) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.5;
+}
+
+/* Glowing text effect */
+.text-glow {
+  text-shadow: 0 0 30px rgba(62, 249, 149, 0.6);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(169deg, #FFFFFF 37.9%, #47FF9D 84.48%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(16, 101, 57, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+  background: rgba(22, 108, 63, 0.5);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #2C9B60 0%, #3EF995 100%);
+  color: #03210D;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(62, 249, 149, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--border-accent);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.btn-secondary:hover {
+  background: rgba(62, 249, 149, 0.1);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(62, 249, 149, 0.2);
+}
+
+/* Connect wallet button special styling */
+.connect-wallet-btn {
+  background: linear-gradient(135deg, rgba(62, 249, 149, 0.2) 0%, rgba(43, 210, 123, 0.2) 100%);
+  border: 1px solid rgba(62, 249, 149, 0.4);
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connect-wallet-btn:hover {
+  background: linear-gradient(135deg, rgba(62, 249, 149, 0.3) 0%, rgba(43, 210, 123, 0.3) 100%);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 30px rgba(62, 249, 149, 0.4);
+  transform: translateY(-1px);
+}
+
+.connect-wallet-btn.connected {
+  background: linear-gradient(135deg, rgba(93, 249, 167, 0.2) 0%, rgba(62, 249, 149, 0.2) 100%);
+  border-color: var(--accent-success);
+  color: var(--accent-success);
+}
+
+/* Pulse animation for connected state */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(93, 249, 167, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(93, 249, 167, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(93, 249, 167, 0); }
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Typography helpers */
+.font-heading {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Safe area padding for mobile */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Entry animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+
+/* Progress indicator */
+.progress-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Arrow button */
+.arrow-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.arrow-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(62, 249, 149, 0.5);
+}
+
+.arrow-btn svg {
+  color: #03210D;
+}
+
+/* QR Scanner camera styling - fullscreen */
+#qr-reader {
+  border: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  background: black !important;
+}
+
+/* Video element - fullscreen */
+#qr-reader video {
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Scan region - keep for QR detection */
+#qr-reader__scan_region {
+  border: none !important;
+  background: transparent !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Canvas needs to be present for QR processing */
+#qr-reader canvas {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 0.01 !important; /* Nearly invisible but present for processing */
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* Hide shaded regions */
+#qr-shaded-region {
+  display: none !important;
+}
+
+/* Hide all UI controls and overlays */
+#qr-reader__dashboard,
+#qr-reader__dashboard_section,
+#qr-reader__dashboard_section_swaplink,
+#qr-reader__header_message,
+#qr-reader__camera_selection,
+#qr-reader__camera_permission_button {
+  display: none !important;
+}
+
+/* Hide the scan region border/overlay but keep element */
+#qr-reader__scan_region img {
+  display: none !important;
+}
+
+#qr-reader__scan_region > div {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Success animation for QR scanner */
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+

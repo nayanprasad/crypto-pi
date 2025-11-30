@@ -1,0 +1,33 @@
+# Bun configuration file
+# This file configures Bun's behavior for this project
+
+[install]
+# Disable TLS certificate verification for package installation
+# This is needed if you're behind a corporate firewall or proxy
+# with self-signed certificates
+registry = "https://registry.npmjs.org/"
+cache = true
+exact = false
+dev = true
+optional = true
+peer = true
+
+[install.scopes]
+# You can configure different registries for different scopes if needed
+# "@mycompany" = "https://npm.mycompany.com/"
+
+# Runtime configuration
+[runtime]
+# Set environment variables for the runtime
+env = { NODE_TLS_REJECT_UNAUTHORIZED = "0" }
+
+# Development configuration
+[dev]
+# Hot reload settings
+hot = true
+watch = true
+
+# Test configuration
+[test]
+# Test runner settings
+timeout = 30000

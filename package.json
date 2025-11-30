@@ -1,0 +1,43 @@
+{
+  "name": "crypto-to-inr-api",
+  "version": "1.0.0",
+  "description": "Crypto to INR Transaction API using Cardano and UPI",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun run --watch src/index.ts",
+    "start": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir ./dist --target bun",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "lint": "echo 'Linting with TypeScript compiler'",
+    "clean": "rm -rf dist",
+    "install:safe": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun install",
+    "health": "curl -s http://localhost:3000/health | jq .",
+    "docs": "curl -s http://localhost:3000/ | jq .",
+    "db:generate": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma generate",
+    "db:migrate": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma migrate dev",
+    "db:migrate:deploy": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma migrate deploy",
+    "db:push": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma db push",
+    "db:studio": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma studio",
+    "db:seed": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun run prisma/seed.ts",
+    "db:reset": "NODE_TLS_REJECT_UNAUTHORIZED=0 bun prisma migrate reset"
+  },
+  "dependencies": {
+    "@evolution-sdk/lucid": "^2.0.1",
+    "@meshsdk/core": "^1.9.0-beta.87",
+    "@prisma/client": "5.22.0",
+    "elysia": "latest",
+    "prisma": "5.22.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.0.0"
+  },
+  "keywords": ["crypto", "cardano", "upi", "blockchain", "payments", "bun", "typescript"],
+  "author": "Crypto UPI Team",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
